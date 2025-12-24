@@ -1,5 +1,4 @@
 import 'dotenv/config'
-import path from 'node:path'
 import express from 'express'
 import session from 'express-session'
 import { PrismaSessionStore } from '@quixo3/prisma-session-store'
@@ -8,17 +7,16 @@ import passport from 'passport'
 import initialisePassport from './lib/passport.js'
 import flash from 'connect-flash'
 
-// const pool = require('./db/pool')
+import path from 'path'
+import { fileURLToPath } from 'url'
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
 import indexRoute from './routes/index.js'
-// const signUpRoute = require('./routes/sign-up')
-// const logInRoute = require('./routes/log-in')
-// const postsRoute = require('./routes/posts')
-// const memberRoute = require('./routes/membership')
-// const profileRoute = require('./routes/profile')
 
 const app = express()
-// app.use(express.static(path.join(__dirname, 'public')))
-// app.set('views', path.join(__dirname, 'views'))
+app.use(express.static(path.join(__dirname, 'public')))
+app.set('views', path.join(__dirname, 'views'))
 app.set('view engine', 'ejs')
 app.use(express.urlencoded({ extended: false }))
 
@@ -46,11 +44,6 @@ app.use((req, res, next) => {
 })
 
 app.use('/', indexRoute)
-// app.use('/sign-up', signUpRoute)
-// app.use('/log-in', logInRoute)
-// app.use('/posts', postsRoute)
-// app.use('/membership', memberRoute)
-// app.use('/profile', profileRoute)
 
 app.listen(8080, (error) => {
     if (error) {
