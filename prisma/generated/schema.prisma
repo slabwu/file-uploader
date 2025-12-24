@@ -9,13 +9,15 @@ datasource db {
 
 model User {
   id       Int    @id @default(autoincrement())
-  username String
+  username String @unique
   password String
 }
 
 model Session {
-  id        String   @id
-  sid       String
+  id        String   @id @default(uuid())
+  sid       String   @unique
   data      String
   expiresAt DateTime
+
+  @@index([expiresAt])
 }

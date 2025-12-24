@@ -2,6 +2,14 @@
 <html lang="en">
 <%- include('head') %>
 <body>
-    <h1>Hello!</h1>
+     <%- include('header') %>
+    <% if (locals.user) {%>
+        <p>Logged in as: <%= user.username %></p>
+        <a href="/log-out">Log Out</a>
+    <% } else { %>
+        <p>Welcome to file uploader!</p>
+        <a href="/sign-up" class="button">Sign Up</a>
+        <a href="/log-in" class="button secondary">Log In</a>
+    <%}%>
 </body>
 </html>

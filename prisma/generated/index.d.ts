@@ -3068,12 +3068,12 @@ export namespace Prisma {
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    username?: string
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
-    username?: StringFilter<"User"> | string
     password?: StringFilter<"User"> | string
-  }, "id">
+  }, "id" | "username">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
@@ -3114,13 +3114,13 @@ export namespace Prisma {
 
   export type SessionWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    sid?: string
     AND?: SessionWhereInput | SessionWhereInput[]
     OR?: SessionWhereInput[]
     NOT?: SessionWhereInput | SessionWhereInput[]
-    sid?: StringFilter<"Session"> | string
     data?: StringFilter<"Session"> | string
     expiresAt?: DateTimeFilter<"Session"> | Date | string
-  }, "id">
+  }, "id" | "sid">
 
   export type SessionOrderByWithAggregationInput = {
     id?: SortOrder
@@ -3182,14 +3182,14 @@ export namespace Prisma {
   }
 
   export type SessionCreateInput = {
-    id: string
+    id?: string
     sid: string
     data: string
     expiresAt: Date | string
   }
 
   export type SessionUncheckedCreateInput = {
-    id: string
+    id?: string
     sid: string
     data: string
     expiresAt: Date | string
@@ -3210,7 +3210,7 @@ export namespace Prisma {
   }
 
   export type SessionCreateManyInput = {
-    id: string
+    id?: string
     sid: string
     data: string
     expiresAt: Date | string
