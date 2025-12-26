@@ -12,8 +12,6 @@ import { fileURLToPath } from 'url'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-import indexRoute from './routes/index.js'
-
 const app = express()
 app.use(express.static(path.join(__dirname, 'public')))
 app.set('views', path.join(__dirname, 'views'))
@@ -43,7 +41,11 @@ app.use((req, res, next) => {
   next()
 })
 
+import indexRoute from './routes/index.js'
+import filesRoute from './routes/files.js'
+
 app.use('/', indexRoute)
+app.use('/files', filesRoute)
 
 app.listen(8080, (error) => {
     if (error) {

@@ -33,7 +33,6 @@ async function signUp(req, res) {
             password: fields.password
         }
     })
-    console.log(newUser)
 
     authController.postLogIn(req, res)
 }
