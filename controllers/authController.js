@@ -27,10 +27,13 @@ async function signUp(req, res) {
     }
     
     fields.password = await bcrypt.hash(fields.password, 10)
-    const newUser = await prisma.user.create({
+    await prisma.user.create({
         data: {
             username: fields.username,
-            password: fields.password
+            password: fields.password,
+            folders: {
+                create: { name: 'root' }
+            }
         }
     })
 

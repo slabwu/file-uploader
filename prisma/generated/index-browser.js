@@ -120,17 +120,32 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.SessionScalarFieldEnum = {
+  id: 'id',
+  sid: 'sid',
+  data: 'data',
+  expiresAt: 'expiresAt'
+};
+
 exports.Prisma.UserScalarFieldEnum = {
   id: 'id',
   username: 'username',
   password: 'password'
 };
 
-exports.Prisma.SessionScalarFieldEnum = {
+exports.Prisma.FileScalarFieldEnum = {
   id: 'id',
-  sid: 'sid',
-  data: 'data',
-  expiresAt: 'expiresAt'
+  name: 'name',
+  size: 'size',
+  uploadTime: 'uploadTime',
+  parentId: 'parentId'
+};
+
+exports.Prisma.FolderScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  ownerId: 'ownerId',
+  parentId: 'parentId'
 };
 
 exports.Prisma.SortOrder = {
@@ -143,10 +158,17 @@ exports.Prisma.QueryMode = {
   insensitive: 'insensitive'
 };
 
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
+};
+
 
 exports.Prisma.ModelName = {
+  Session: 'Session',
   User: 'User',
-  Session: 'Session'
+  File: 'File',
+  Folder: 'Folder'
 };
 
 /**
