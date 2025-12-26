@@ -3293,6 +3293,7 @@ export namespace Prisma {
     id: number | null
     name: string | null
     size: number | null
+    source: string | null
     uploadTime: Date | null
     parentId: number | null
   }
@@ -3301,6 +3302,7 @@ export namespace Prisma {
     id: number | null
     name: string | null
     size: number | null
+    source: string | null
     uploadTime: Date | null
     parentId: number | null
   }
@@ -3309,6 +3311,7 @@ export namespace Prisma {
     id: number
     name: number
     size: number
+    source: number
     uploadTime: number
     parentId: number
     _all: number
@@ -3331,6 +3334,7 @@ export namespace Prisma {
     id?: true
     name?: true
     size?: true
+    source?: true
     uploadTime?: true
     parentId?: true
   }
@@ -3339,6 +3343,7 @@ export namespace Prisma {
     id?: true
     name?: true
     size?: true
+    source?: true
     uploadTime?: true
     parentId?: true
   }
@@ -3347,6 +3352,7 @@ export namespace Prisma {
     id?: true
     name?: true
     size?: true
+    source?: true
     uploadTime?: true
     parentId?: true
     _all?: true
@@ -3442,6 +3448,7 @@ export namespace Prisma {
     id: number
     name: string
     size: number
+    source: string
     uploadTime: Date
     parentId: number
     _count: FileCountAggregateOutputType | null
@@ -3469,6 +3476,7 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     size?: boolean
+    source?: boolean
     uploadTime?: boolean
     parentId?: boolean
     parent?: boolean | FolderDefaultArgs<ExtArgs>
@@ -3478,6 +3486,7 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     size?: boolean
+    source?: boolean
     uploadTime?: boolean
     parentId?: boolean
     parent?: boolean | FolderDefaultArgs<ExtArgs>
@@ -3487,6 +3496,7 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     size?: boolean
+    source?: boolean
     uploadTime?: boolean
     parentId?: boolean
     parent?: boolean | FolderDefaultArgs<ExtArgs>
@@ -3496,11 +3506,12 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     size?: boolean
+    source?: boolean
     uploadTime?: boolean
     parentId?: boolean
   }
 
-  export type FileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "size" | "uploadTime" | "parentId", ExtArgs["result"]["file"]>
+  export type FileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "size" | "source" | "uploadTime" | "parentId", ExtArgs["result"]["file"]>
   export type FileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     parent?: boolean | FolderDefaultArgs<ExtArgs>
   }
@@ -3520,6 +3531,7 @@ export namespace Prisma {
       id: number
       name: string
       size: number
+      source: string
       uploadTime: Date
       parentId: number
     }, ExtArgs["result"]["file"]>
@@ -3949,6 +3961,7 @@ export namespace Prisma {
     readonly id: FieldRef<"File", 'Int'>
     readonly name: FieldRef<"File", 'String'>
     readonly size: FieldRef<"File", 'Int'>
+    readonly source: FieldRef<"File", 'String'>
     readonly uploadTime: FieldRef<"File", 'DateTime'>
     readonly parentId: FieldRef<"File", 'Int'>
   }
@@ -5574,6 +5587,7 @@ export namespace Prisma {
     id: 'id',
     name: 'name',
     size: 'size',
+    source: 'source',
     uploadTime: 'uploadTime',
     parentId: 'parentId'
   };
@@ -5780,6 +5794,7 @@ export namespace Prisma {
     id?: IntFilter<"File"> | number
     name?: StringFilter<"File"> | string
     size?: IntFilter<"File"> | number
+    source?: StringFilter<"File"> | string
     uploadTime?: DateTimeFilter<"File"> | Date | string
     parentId?: IntFilter<"File"> | number
     parent?: XOR<FolderScalarRelationFilter, FolderWhereInput>
@@ -5789,6 +5804,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    source?: SortOrder
     uploadTime?: SortOrder
     parentId?: SortOrder
     parent?: FolderOrderByWithRelationInput
@@ -5802,6 +5818,7 @@ export namespace Prisma {
     NOT?: FileWhereInput | FileWhereInput[]
     name?: StringFilter<"File"> | string
     size?: IntFilter<"File"> | number
+    source?: StringFilter<"File"> | string
     uploadTime?: DateTimeFilter<"File"> | Date | string
     parentId?: IntFilter<"File"> | number
     parent?: XOR<FolderScalarRelationFilter, FolderWhereInput>
@@ -5811,6 +5828,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    source?: SortOrder
     uploadTime?: SortOrder
     parentId?: SortOrder
     _count?: FileCountOrderByAggregateInput
@@ -5827,6 +5845,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"File"> | number
     name?: StringWithAggregatesFilter<"File"> | string
     size?: IntWithAggregatesFilter<"File"> | number
+    source?: StringWithAggregatesFilter<"File"> | string
     uploadTime?: DateTimeWithAggregatesFilter<"File"> | Date | string
     parentId?: IntWithAggregatesFilter<"File"> | number
   }
@@ -5988,6 +6007,7 @@ export namespace Prisma {
   export type FileCreateInput = {
     name: string
     size: number
+    source: string
     uploadTime?: Date | string
     parent: FolderCreateNestedOneWithoutFilesInput
   }
@@ -5996,6 +6016,7 @@ export namespace Prisma {
     id?: number
     name: string
     size: number
+    source: string
     uploadTime?: Date | string
     parentId: number
   }
@@ -6003,6 +6024,7 @@ export namespace Prisma {
   export type FileUpdateInput = {
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
     parent?: FolderUpdateOneRequiredWithoutFilesNestedInput
   }
@@ -6011,6 +6033,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
     parentId?: IntFieldUpdateOperationsInput | number
   }
@@ -6019,6 +6042,7 @@ export namespace Prisma {
     id?: number
     name: string
     size: number
+    source: string
     uploadTime?: Date | string
     parentId: number
   }
@@ -6026,6 +6050,7 @@ export namespace Prisma {
   export type FileUpdateManyMutationInput = {
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -6033,6 +6058,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
     parentId?: IntFieldUpdateOperationsInput | number
   }
@@ -6245,6 +6271,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    source?: SortOrder
     uploadTime?: SortOrder
     parentId?: SortOrder
   }
@@ -6259,6 +6286,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    source?: SortOrder
     uploadTime?: SortOrder
     parentId?: SortOrder
   }
@@ -6267,6 +6295,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    source?: SortOrder
     uploadTime?: SortOrder
     parentId?: SortOrder
   }
@@ -6793,6 +6822,7 @@ export namespace Prisma {
   export type FileCreateWithoutParentInput = {
     name: string
     size: number
+    source: string
     uploadTime?: Date | string
   }
 
@@ -6800,6 +6830,7 @@ export namespace Prisma {
     id?: number
     name: string
     size: number
+    source: string
     uploadTime?: Date | string
   }
 
@@ -6897,6 +6928,7 @@ export namespace Prisma {
     id?: IntFilter<"File"> | number
     name?: StringFilter<"File"> | string
     size?: IntFilter<"File"> | number
+    source?: StringFilter<"File"> | string
     uploadTime?: DateTimeFilter<"File"> | Date | string
     parentId?: IntFilter<"File"> | number
   }
@@ -6996,6 +7028,7 @@ export namespace Prisma {
     id?: number
     name: string
     size: number
+    source: string
     uploadTime?: Date | string
   }
 
@@ -7008,6 +7041,7 @@ export namespace Prisma {
   export type FileUpdateWithoutParentInput = {
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -7015,6 +7049,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -7022,6 +7057,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

@@ -1,22 +1,47 @@
+import 'dotenv/config'
 import multer from 'multer'
 import fs from 'fs/promises'
 import path from 'path'
 import { prisma } from '../lib//prisma.js'
+import streamifier from 'streamifier'
+import { v2 as cloudinary } from 'cloudinary'
 
 const KB = 1024
 const MB = 1024 * 1024
 
-const storage = multer.diskStorage({
-    destination: (req, file, next) => {
-        next(null, './uploads')
-    },
-    filename: (req, file, next) => {
-        next(null, file.originalname)
-    }
+const storage = multer.memoryStorage()
+const upload = multer({ 
+    storage: storage,
+    limits: { fileSize: 10 * MB }
+ })
+const uploadsDir = path.join(process.cwd(), 'uploads')
+
+cloudinary.config({
+  cloud_name: process.env.CLOUD_NAME,
+  api_key: process.env.API_KEY,
+  api_secret: process.env.API_SECRET,
 })
 
-const upload = multer({ storage: storage })
-const uploadsDir = path.join(process.cwd(), 'uploads')
+
+
+
+
+async function uploadToCloud(buffer) {
+    return new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+            {
+                folder: 'uploads',
+                resource_type: 'auto'
+            },
+            (error, result) => {
+                if (error) return reject(error)
+                resolve(result)
+            }
+        )
+
+        streamifier.createReadStream(buffer).pipe(stream)
+    })
+}
 
 function formatFileSize(bytes) {
     return bytes > MB ? 
@@ -24,51 +49,42 @@ function formatFileSize(bytes) {
         Math.round(bytes / KB) + ' KB' ;
 }
 
-async function readFiles() {
-  const files = await fs.readdir(uploadsDir)
-
-  const fileData = await Promise.all(
-    files.map(async (file) => {
-        const filePath = path.join(uploadsDir, file)
-        const data = await fs.readFile(filePath)
-
-        const stats = await fs.stat(filePath)
-        const size = stats.size > MB ? 
-            Math.round(stats.size / MB) + ' MB' :
-            Math.round(stats.size / KB) + ' KB' ;
-        
-        return {
-            name: file,
-            size,
-            data
-        }
+async function getFolderId(ownerId, name = 'root') {
+    const { id : folderId } = await prisma.folder.findFirst({
+        where: {
+            ownerId: ownerId,
+            name: name
+        },
+        select: { id: true }
     })
-  )
 
-  return fileData
+    return folderId
 }
 
+
+
 async function getFiles(req, res) {
-    const files = await readFiles()
+    const folderId = await getFolderId(req.user.id)
+    const files = await prisma.file.findMany({
+        where: { parentId: folderId }
+    })
     console.log(files)
-    res.render('files', { files: files })
+    console.log(req.params.folder)
+    res.render('files', { files: files, folder: req.params.folder || '' })
 }
 
 const uploadFile = [
     upload.single('file'),
     async (req, res) => {
-        const { id : parentId } = await prisma.folder.findFirst({
-            where: {
-                ownerId: req.user.id,
-                name: 'root'
-            },
-            select: { id: true }
-        })
+        const upload = await uploadToCloud(req.file.buffer)
+        const folderId = await getFolderId(req.user.id, req.params.folder)
+
         await prisma.file.create({
             data: {
-                name: req.file.filename,
+                name: req.file.originalname,
                 size: req.file.size,
-                parentId: parentId
+                source: upload.secure_url,
+                parentId: folderId
             }
         })
         getFiles(req, res)
