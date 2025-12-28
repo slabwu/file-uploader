@@ -86,7 +86,7 @@ async function getFile(req, res) {
 }
 
 async function getFiles(req, res) {
-    const folderId = await getFolderId(req.user.id)
+    const folderId = await getFolderId(req.user.id, req.params.folder)
     const files = await prisma.file.findMany({
         where: { parentId: folderId }
     })
@@ -95,7 +95,7 @@ async function getFiles(req, res) {
     })
     console.log(files, folders)
     console.log(req.params.folder)
-    res.render('files', { files: files, folders: folders, folder: req.params.folder })
+    res.render('folder', { files: files, folders: folders, folder: req.params.folder })
 }
 
 const uploadFile = [

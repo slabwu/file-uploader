@@ -3,7 +3,7 @@
 <%- include('head') %>
 <body>
     <%- include('header') %>
-    <h2>Files</h2>
+    <h2><%= folder || 'Files' %></h2>
     <% folders.forEach(folder => { %>
         <div>
             <a href="/folder/<%= folder.name %>"><%= folder.name %></a>
