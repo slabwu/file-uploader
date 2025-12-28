@@ -7,6 +7,9 @@
     <% files.forEach(file => { %>
         <div>
             <a href="/files/<%= file.name %>"><%= file.name %></a>
+            <form action="/files/<%= file.name %>/delete" method="POST">
+                <button>x</button>
+            </form>
         </div>
     <% }) %>
     <h2>Upload file:</h2>

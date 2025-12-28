@@ -4,5 +4,6 @@ import { isAuth } from '../controllers/authController.js'
 const file = Router()
 
 file.get('{/:fileName}', isAuth, fileController.getFile)
+file.post('{/:fileName/delete}', isAuth, fileController.deleteFile)
 
 export default file

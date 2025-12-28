@@ -20,6 +20,7 @@ model User {
   id       Int      @id @default(autoincrement())
   username String   @unique
   password String
+  files  File[]
   folders  Folder[]
 }
 
@@ -29,8 +30,10 @@ model File {
   size       Int
   source     String
   uploadTime DateTime @default(now())
+  ownerId    Int
+  parentId   Int
 
-  parentId Int
+  owner    User   @relation(fields: [ownerId], references: [id])
   parent   Folder @relation("files", fields: [parentId], references: [id], onDelete: Cascade)
 
   @@unique([parentId, name])

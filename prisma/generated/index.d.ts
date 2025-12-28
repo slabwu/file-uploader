@@ -1135,10 +1135,12 @@ export namespace Prisma {
    */
 
   export type UserCountOutputType = {
+    files: number
     folders: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    files?: boolean | UserCountOutputTypeCountFilesArgs
     folders?: boolean | UserCountOutputTypeCountFoldersArgs
   }
 
@@ -1151,6 +1153,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the UserCountOutputType
      */
     select?: UserCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountFilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FileWhereInput
   }
 
   /**
@@ -2369,6 +2378,7 @@ export namespace Prisma {
     id?: boolean
     username?: boolean
     password?: boolean
+    files?: boolean | User$filesArgs<ExtArgs>
     folders?: boolean | User$foldersArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
@@ -2393,6 +2403,7 @@ export namespace Prisma {
 
   export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "username" | "password", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    files?: boolean | User$filesArgs<ExtArgs>
     folders?: boolean | User$foldersArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -2402,6 +2413,7 @@ export namespace Prisma {
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
     objects: {
+      files: Prisma.$FilePayload<ExtArgs>[]
       folders: Prisma.$FolderPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -2802,6 +2814,7 @@ export namespace Prisma {
    */
   export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    files<T extends User$filesArgs<ExtArgs> = {}>(args?: Subset<T, User$filesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     folders<T extends User$foldersArgs<ExtArgs> = {}>(args?: Subset<T, User$foldersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -3223,6 +3236,30 @@ export namespace Prisma {
   }
 
   /**
+   * User.files
+   */
+  export type User$filesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileInclude<ExtArgs> | null
+    where?: FileWhereInput
+    orderBy?: FileOrderByWithRelationInput | FileOrderByWithRelationInput[]
+    cursor?: FileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FileScalarFieldEnum | FileScalarFieldEnum[]
+  }
+
+  /**
    * User.folders
    */
   export type User$foldersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3280,12 +3317,14 @@ export namespace Prisma {
   export type FileAvgAggregateOutputType = {
     id: number | null
     size: number | null
+    ownerId: number | null
     parentId: number | null
   }
 
   export type FileSumAggregateOutputType = {
     id: number | null
     size: number | null
+    ownerId: number | null
     parentId: number | null
   }
 
@@ -3295,6 +3334,7 @@ export namespace Prisma {
     size: number | null
     source: string | null
     uploadTime: Date | null
+    ownerId: number | null
     parentId: number | null
   }
 
@@ -3304,6 +3344,7 @@ export namespace Prisma {
     size: number | null
     source: string | null
     uploadTime: Date | null
+    ownerId: number | null
     parentId: number | null
   }
 
@@ -3313,6 +3354,7 @@ export namespace Prisma {
     size: number
     source: number
     uploadTime: number
+    ownerId: number
     parentId: number
     _all: number
   }
@@ -3321,12 +3363,14 @@ export namespace Prisma {
   export type FileAvgAggregateInputType = {
     id?: true
     size?: true
+    ownerId?: true
     parentId?: true
   }
 
   export type FileSumAggregateInputType = {
     id?: true
     size?: true
+    ownerId?: true
     parentId?: true
   }
 
@@ -3336,6 +3380,7 @@ export namespace Prisma {
     size?: true
     source?: true
     uploadTime?: true
+    ownerId?: true
     parentId?: true
   }
 
@@ -3345,6 +3390,7 @@ export namespace Prisma {
     size?: true
     source?: true
     uploadTime?: true
+    ownerId?: true
     parentId?: true
   }
 
@@ -3354,6 +3400,7 @@ export namespace Prisma {
     size?: true
     source?: true
     uploadTime?: true
+    ownerId?: true
     parentId?: true
     _all?: true
   }
@@ -3450,6 +3497,7 @@ export namespace Prisma {
     size: number
     source: string
     uploadTime: Date
+    ownerId: number
     parentId: number
     _count: FileCountAggregateOutputType | null
     _avg: FileAvgAggregateOutputType | null
@@ -3478,7 +3526,9 @@ export namespace Prisma {
     size?: boolean
     source?: boolean
     uploadTime?: boolean
+    ownerId?: boolean
     parentId?: boolean
+    owner?: boolean | UserDefaultArgs<ExtArgs>
     parent?: boolean | FolderDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["file"]>
 
@@ -3488,7 +3538,9 @@ export namespace Prisma {
     size?: boolean
     source?: boolean
     uploadTime?: boolean
+    ownerId?: boolean
     parentId?: boolean
+    owner?: boolean | UserDefaultArgs<ExtArgs>
     parent?: boolean | FolderDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["file"]>
 
@@ -3498,7 +3550,9 @@ export namespace Prisma {
     size?: boolean
     source?: boolean
     uploadTime?: boolean
+    ownerId?: boolean
     parentId?: boolean
+    owner?: boolean | UserDefaultArgs<ExtArgs>
     parent?: boolean | FolderDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["file"]>
 
@@ -3508,23 +3562,28 @@ export namespace Prisma {
     size?: boolean
     source?: boolean
     uploadTime?: boolean
+    ownerId?: boolean
     parentId?: boolean
   }
 
-  export type FileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "size" | "source" | "uploadTime" | "parentId", ExtArgs["result"]["file"]>
+  export type FileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "size" | "source" | "uploadTime" | "ownerId" | "parentId", ExtArgs["result"]["file"]>
   export type FileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    owner?: boolean | UserDefaultArgs<ExtArgs>
     parent?: boolean | FolderDefaultArgs<ExtArgs>
   }
   export type FileIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    owner?: boolean | UserDefaultArgs<ExtArgs>
     parent?: boolean | FolderDefaultArgs<ExtArgs>
   }
   export type FileIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    owner?: boolean | UserDefaultArgs<ExtArgs>
     parent?: boolean | FolderDefaultArgs<ExtArgs>
   }
 
   export type $FilePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "File"
     objects: {
+      owner: Prisma.$UserPayload<ExtArgs>
       parent: Prisma.$FolderPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -3533,6 +3592,7 @@ export namespace Prisma {
       size: number
       source: string
       uploadTime: Date
+      ownerId: number
       parentId: number
     }, ExtArgs["result"]["file"]>
     composites: {}
@@ -3928,6 +3988,7 @@ export namespace Prisma {
    */
   export interface Prisma__FileClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    owner<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     parent<T extends FolderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FolderDefaultArgs<ExtArgs>>): Prisma__FolderClient<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -3963,6 +4024,7 @@ export namespace Prisma {
     readonly size: FieldRef<"File", 'Int'>
     readonly source: FieldRef<"File", 'String'>
     readonly uploadTime: FieldRef<"File", 'DateTime'>
+    readonly ownerId: FieldRef<"File", 'Int'>
     readonly parentId: FieldRef<"File", 'Int'>
   }
     
@@ -5589,6 +5651,7 @@ export namespace Prisma {
     size: 'size',
     source: 'source',
     uploadTime: 'uploadTime',
+    ownerId: 'ownerId',
     parentId: 'parentId'
   };
 
@@ -5747,6 +5810,7 @@ export namespace Prisma {
     id?: IntFilter<"User"> | number
     username?: StringFilter<"User"> | string
     password?: StringFilter<"User"> | string
+    files?: FileListRelationFilter
     folders?: FolderListRelationFilter
   }
 
@@ -5754,6 +5818,7 @@ export namespace Prisma {
     id?: SortOrder
     username?: SortOrder
     password?: SortOrder
+    files?: FileOrderByRelationAggregateInput
     folders?: FolderOrderByRelationAggregateInput
   }
 
@@ -5764,6 +5829,7 @@ export namespace Prisma {
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     password?: StringFilter<"User"> | string
+    files?: FileListRelationFilter
     folders?: FolderListRelationFilter
   }, "id" | "username">
 
@@ -5796,7 +5862,9 @@ export namespace Prisma {
     size?: IntFilter<"File"> | number
     source?: StringFilter<"File"> | string
     uploadTime?: DateTimeFilter<"File"> | Date | string
+    ownerId?: IntFilter<"File"> | number
     parentId?: IntFilter<"File"> | number
+    owner?: XOR<UserScalarRelationFilter, UserWhereInput>
     parent?: XOR<FolderScalarRelationFilter, FolderWhereInput>
   }
 
@@ -5806,7 +5874,9 @@ export namespace Prisma {
     size?: SortOrder
     source?: SortOrder
     uploadTime?: SortOrder
+    ownerId?: SortOrder
     parentId?: SortOrder
+    owner?: UserOrderByWithRelationInput
     parent?: FolderOrderByWithRelationInput
   }
 
@@ -5820,7 +5890,9 @@ export namespace Prisma {
     size?: IntFilter<"File"> | number
     source?: StringFilter<"File"> | string
     uploadTime?: DateTimeFilter<"File"> | Date | string
+    ownerId?: IntFilter<"File"> | number
     parentId?: IntFilter<"File"> | number
+    owner?: XOR<UserScalarRelationFilter, UserWhereInput>
     parent?: XOR<FolderScalarRelationFilter, FolderWhereInput>
   }, "id" | "parentId_name">
 
@@ -5830,6 +5902,7 @@ export namespace Prisma {
     size?: SortOrder
     source?: SortOrder
     uploadTime?: SortOrder
+    ownerId?: SortOrder
     parentId?: SortOrder
     _count?: FileCountOrderByAggregateInput
     _avg?: FileAvgOrderByAggregateInput
@@ -5847,6 +5920,7 @@ export namespace Prisma {
     size?: IntWithAggregatesFilter<"File"> | number
     source?: StringWithAggregatesFilter<"File"> | string
     uploadTime?: DateTimeWithAggregatesFilter<"File"> | Date | string
+    ownerId?: IntWithAggregatesFilter<"File"> | number
     parentId?: IntWithAggregatesFilter<"File"> | number
   }
 
@@ -5964,6 +6038,7 @@ export namespace Prisma {
   export type UserCreateInput = {
     username: string
     password: string
+    files?: FileCreateNestedManyWithoutOwnerInput
     folders?: FolderCreateNestedManyWithoutOwnerInput
   }
 
@@ -5971,12 +6046,14 @@ export namespace Prisma {
     id?: number
     username: string
     password: string
+    files?: FileUncheckedCreateNestedManyWithoutOwnerInput
     folders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
   }
 
   export type UserUpdateInput = {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    files?: FileUpdateManyWithoutOwnerNestedInput
     folders?: FolderUpdateManyWithoutOwnerNestedInput
   }
 
@@ -5984,6 +6061,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    files?: FileUncheckedUpdateManyWithoutOwnerNestedInput
     folders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
   }
 
@@ -6009,6 +6087,7 @@ export namespace Prisma {
     size: number
     source: string
     uploadTime?: Date | string
+    owner: UserCreateNestedOneWithoutFilesInput
     parent: FolderCreateNestedOneWithoutFilesInput
   }
 
@@ -6018,6 +6097,7 @@ export namespace Prisma {
     size: number
     source: string
     uploadTime?: Date | string
+    ownerId: number
     parentId: number
   }
 
@@ -6026,6 +6106,7 @@ export namespace Prisma {
     size?: IntFieldUpdateOperationsInput | number
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    owner?: UserUpdateOneRequiredWithoutFilesNestedInput
     parent?: FolderUpdateOneRequiredWithoutFilesNestedInput
   }
 
@@ -6035,6 +6116,7 @@ export namespace Prisma {
     size?: IntFieldUpdateOperationsInput | number
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    ownerId?: IntFieldUpdateOperationsInput | number
     parentId?: IntFieldUpdateOperationsInput | number
   }
 
@@ -6044,6 +6126,7 @@ export namespace Prisma {
     size: number
     source: string
     uploadTime?: Date | string
+    ownerId: number
     parentId: number
   }
 
@@ -6060,6 +6143,7 @@ export namespace Prisma {
     size?: IntFieldUpdateOperationsInput | number
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    ownerId?: IntFieldUpdateOperationsInput | number
     parentId?: IntFieldUpdateOperationsInput | number
   }
 
@@ -6205,10 +6289,20 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
+  export type FileListRelationFilter = {
+    every?: FileWhereInput
+    some?: FileWhereInput
+    none?: FileWhereInput
+  }
+
   export type FolderListRelationFilter = {
     every?: FolderWhereInput
     some?: FolderWhereInput
     none?: FolderWhereInput
+  }
+
+  export type FileOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type FolderOrderByRelationAggregateInput = {
@@ -6257,6 +6351,11 @@ export namespace Prisma {
     _max?: NestedIntFilter<$PrismaModel>
   }
 
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
   export type FolderScalarRelationFilter = {
     is?: FolderWhereInput
     isNot?: FolderWhereInput
@@ -6273,12 +6372,14 @@ export namespace Prisma {
     size?: SortOrder
     source?: SortOrder
     uploadTime?: SortOrder
+    ownerId?: SortOrder
     parentId?: SortOrder
   }
 
   export type FileAvgOrderByAggregateInput = {
     id?: SortOrder
     size?: SortOrder
+    ownerId?: SortOrder
     parentId?: SortOrder
   }
 
@@ -6288,6 +6389,7 @@ export namespace Prisma {
     size?: SortOrder
     source?: SortOrder
     uploadTime?: SortOrder
+    ownerId?: SortOrder
     parentId?: SortOrder
   }
 
@@ -6297,12 +6399,14 @@ export namespace Prisma {
     size?: SortOrder
     source?: SortOrder
     uploadTime?: SortOrder
+    ownerId?: SortOrder
     parentId?: SortOrder
   }
 
   export type FileSumOrderByAggregateInput = {
     id?: SortOrder
     size?: SortOrder
+    ownerId?: SortOrder
     parentId?: SortOrder
   }
 
@@ -6317,17 +6421,6 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
-  export type FileListRelationFilter = {
-    every?: FileWhereInput
-    some?: FileWhereInput
-    none?: FileWhereInput
-  }
-
-  export type UserScalarRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
-  }
-
   export type FolderNullableScalarRelationFilter = {
     is?: FolderWhereInput | null
     isNot?: FolderWhereInput | null
@@ -6336,10 +6429,6 @@ export namespace Prisma {
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
-  }
-
-  export type FileOrderByRelationAggregateInput = {
-    _count?: SortOrder
   }
 
   export type FolderParentIdNameCompoundUniqueInput = {
@@ -6404,6 +6493,13 @@ export namespace Prisma {
     set?: Date | string
   }
 
+  export type FileCreateNestedManyWithoutOwnerInput = {
+    create?: XOR<FileCreateWithoutOwnerInput, FileUncheckedCreateWithoutOwnerInput> | FileCreateWithoutOwnerInput[] | FileUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutOwnerInput | FileCreateOrConnectWithoutOwnerInput[]
+    createMany?: FileCreateManyOwnerInputEnvelope
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+  }
+
   export type FolderCreateNestedManyWithoutOwnerInput = {
     create?: XOR<FolderCreateWithoutOwnerInput, FolderUncheckedCreateWithoutOwnerInput> | FolderCreateWithoutOwnerInput[] | FolderUncheckedCreateWithoutOwnerInput[]
     connectOrCreate?: FolderCreateOrConnectWithoutOwnerInput | FolderCreateOrConnectWithoutOwnerInput[]
@@ -6411,11 +6507,32 @@ export namespace Prisma {
     connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
   }
 
+  export type FileUncheckedCreateNestedManyWithoutOwnerInput = {
+    create?: XOR<FileCreateWithoutOwnerInput, FileUncheckedCreateWithoutOwnerInput> | FileCreateWithoutOwnerInput[] | FileUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutOwnerInput | FileCreateOrConnectWithoutOwnerInput[]
+    createMany?: FileCreateManyOwnerInputEnvelope
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+  }
+
   export type FolderUncheckedCreateNestedManyWithoutOwnerInput = {
     create?: XOR<FolderCreateWithoutOwnerInput, FolderUncheckedCreateWithoutOwnerInput> | FolderCreateWithoutOwnerInput[] | FolderUncheckedCreateWithoutOwnerInput[]
     connectOrCreate?: FolderCreateOrConnectWithoutOwnerInput | FolderCreateOrConnectWithoutOwnerInput[]
     createMany?: FolderCreateManyOwnerInputEnvelope
     connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+  }
+
+  export type FileUpdateManyWithoutOwnerNestedInput = {
+    create?: XOR<FileCreateWithoutOwnerInput, FileUncheckedCreateWithoutOwnerInput> | FileCreateWithoutOwnerInput[] | FileUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutOwnerInput | FileCreateOrConnectWithoutOwnerInput[]
+    upsert?: FileUpsertWithWhereUniqueWithoutOwnerInput | FileUpsertWithWhereUniqueWithoutOwnerInput[]
+    createMany?: FileCreateManyOwnerInputEnvelope
+    set?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    disconnect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    delete?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    update?: FileUpdateWithWhereUniqueWithoutOwnerInput | FileUpdateWithWhereUniqueWithoutOwnerInput[]
+    updateMany?: FileUpdateManyWithWhereWithoutOwnerInput | FileUpdateManyWithWhereWithoutOwnerInput[]
+    deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
   }
 
   export type FolderUpdateManyWithoutOwnerNestedInput = {
@@ -6440,6 +6557,20 @@ export namespace Prisma {
     divide?: number
   }
 
+  export type FileUncheckedUpdateManyWithoutOwnerNestedInput = {
+    create?: XOR<FileCreateWithoutOwnerInput, FileUncheckedCreateWithoutOwnerInput> | FileCreateWithoutOwnerInput[] | FileUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutOwnerInput | FileCreateOrConnectWithoutOwnerInput[]
+    upsert?: FileUpsertWithWhereUniqueWithoutOwnerInput | FileUpsertWithWhereUniqueWithoutOwnerInput[]
+    createMany?: FileCreateManyOwnerInputEnvelope
+    set?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    disconnect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    delete?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    update?: FileUpdateWithWhereUniqueWithoutOwnerInput | FileUpdateWithWhereUniqueWithoutOwnerInput[]
+    updateMany?: FileUpdateManyWithWhereWithoutOwnerInput | FileUpdateManyWithWhereWithoutOwnerInput[]
+    deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
+  }
+
   export type FolderUncheckedUpdateManyWithoutOwnerNestedInput = {
     create?: XOR<FolderCreateWithoutOwnerInput, FolderUncheckedCreateWithoutOwnerInput> | FolderCreateWithoutOwnerInput[] | FolderUncheckedCreateWithoutOwnerInput[]
     connectOrCreate?: FolderCreateOrConnectWithoutOwnerInput | FolderCreateOrConnectWithoutOwnerInput[]
@@ -6454,10 +6585,24 @@ export namespace Prisma {
     deleteMany?: FolderScalarWhereInput | FolderScalarWhereInput[]
   }
 
+  export type UserCreateNestedOneWithoutFilesInput = {
+    create?: XOR<UserCreateWithoutFilesInput, UserUncheckedCreateWithoutFilesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFilesInput
+    connect?: UserWhereUniqueInput
+  }
+
   export type FolderCreateNestedOneWithoutFilesInput = {
     create?: XOR<FolderCreateWithoutFilesInput, FolderUncheckedCreateWithoutFilesInput>
     connectOrCreate?: FolderCreateOrConnectWithoutFilesInput
     connect?: FolderWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutFilesNestedInput = {
+    create?: XOR<UserCreateWithoutFilesInput, UserUncheckedCreateWithoutFilesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFilesInput
+    upsert?: UserUpsertWithoutFilesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutFilesInput, UserUpdateWithoutFilesInput>, UserUncheckedUpdateWithoutFilesInput>
   }
 
   export type FolderUpdateOneRequiredWithoutFilesNestedInput = {
@@ -6722,6 +6867,33 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
+  export type FileCreateWithoutOwnerInput = {
+    name: string
+    size: number
+    source: string
+    uploadTime?: Date | string
+    parent: FolderCreateNestedOneWithoutFilesInput
+  }
+
+  export type FileUncheckedCreateWithoutOwnerInput = {
+    id?: number
+    name: string
+    size: number
+    source: string
+    uploadTime?: Date | string
+    parentId: number
+  }
+
+  export type FileCreateOrConnectWithoutOwnerInput = {
+    where: FileWhereUniqueInput
+    create: XOR<FileCreateWithoutOwnerInput, FileUncheckedCreateWithoutOwnerInput>
+  }
+
+  export type FileCreateManyOwnerInputEnvelope = {
+    data: FileCreateManyOwnerInput | FileCreateManyOwnerInput[]
+    skipDuplicates?: boolean
+  }
+
   export type FolderCreateWithoutOwnerInput = {
     name: string
     files?: FileCreateNestedManyWithoutParentInput
@@ -6745,6 +6917,35 @@ export namespace Prisma {
   export type FolderCreateManyOwnerInputEnvelope = {
     data: FolderCreateManyOwnerInput | FolderCreateManyOwnerInput[]
     skipDuplicates?: boolean
+  }
+
+  export type FileUpsertWithWhereUniqueWithoutOwnerInput = {
+    where: FileWhereUniqueInput
+    update: XOR<FileUpdateWithoutOwnerInput, FileUncheckedUpdateWithoutOwnerInput>
+    create: XOR<FileCreateWithoutOwnerInput, FileUncheckedCreateWithoutOwnerInput>
+  }
+
+  export type FileUpdateWithWhereUniqueWithoutOwnerInput = {
+    where: FileWhereUniqueInput
+    data: XOR<FileUpdateWithoutOwnerInput, FileUncheckedUpdateWithoutOwnerInput>
+  }
+
+  export type FileUpdateManyWithWhereWithoutOwnerInput = {
+    where: FileScalarWhereInput
+    data: XOR<FileUpdateManyMutationInput, FileUncheckedUpdateManyWithoutOwnerInput>
+  }
+
+  export type FileScalarWhereInput = {
+    AND?: FileScalarWhereInput | FileScalarWhereInput[]
+    OR?: FileScalarWhereInput[]
+    NOT?: FileScalarWhereInput | FileScalarWhereInput[]
+    id?: IntFilter<"File"> | number
+    name?: StringFilter<"File"> | string
+    size?: IntFilter<"File"> | number
+    source?: StringFilter<"File"> | string
+    uploadTime?: DateTimeFilter<"File"> | Date | string
+    ownerId?: IntFilter<"File"> | number
+    parentId?: IntFilter<"File"> | number
   }
 
   export type FolderUpsertWithWhereUniqueWithoutOwnerInput = {
@@ -6773,6 +6974,24 @@ export namespace Prisma {
     parentId?: IntNullableFilter<"Folder"> | number | null
   }
 
+  export type UserCreateWithoutFilesInput = {
+    username: string
+    password: string
+    folders?: FolderCreateNestedManyWithoutOwnerInput
+  }
+
+  export type UserUncheckedCreateWithoutFilesInput = {
+    id?: number
+    username: string
+    password: string
+    folders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+  }
+
+  export type UserCreateOrConnectWithoutFilesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutFilesInput, UserUncheckedCreateWithoutFilesInput>
+  }
+
   export type FolderCreateWithoutFilesInput = {
     name: string
     owner: UserCreateNestedOneWithoutFoldersInput
@@ -6791,6 +7010,30 @@ export namespace Prisma {
   export type FolderCreateOrConnectWithoutFilesInput = {
     where: FolderWhereUniqueInput
     create: XOR<FolderCreateWithoutFilesInput, FolderUncheckedCreateWithoutFilesInput>
+  }
+
+  export type UserUpsertWithoutFilesInput = {
+    update: XOR<UserUpdateWithoutFilesInput, UserUncheckedUpdateWithoutFilesInput>
+    create: XOR<UserCreateWithoutFilesInput, UserUncheckedCreateWithoutFilesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutFilesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutFilesInput, UserUncheckedUpdateWithoutFilesInput>
+  }
+
+  export type UserUpdateWithoutFilesInput = {
+    username?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    folders?: FolderUpdateManyWithoutOwnerNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutFilesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    username?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    folders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
   }
 
   export type FolderUpsertWithoutFilesInput = {
@@ -6824,6 +7067,7 @@ export namespace Prisma {
     size: number
     source: string
     uploadTime?: Date | string
+    owner: UserCreateNestedOneWithoutFilesInput
   }
 
   export type FileUncheckedCreateWithoutParentInput = {
@@ -6832,6 +7076,7 @@ export namespace Prisma {
     size: number
     source: string
     uploadTime?: Date | string
+    ownerId: number
   }
 
   export type FileCreateOrConnectWithoutParentInput = {
@@ -6847,12 +7092,14 @@ export namespace Prisma {
   export type UserCreateWithoutFoldersInput = {
     username: string
     password: string
+    files?: FileCreateNestedManyWithoutOwnerInput
   }
 
   export type UserUncheckedCreateWithoutFoldersInput = {
     id?: number
     username: string
     password: string
+    files?: FileUncheckedCreateNestedManyWithoutOwnerInput
   }
 
   export type UserCreateOrConnectWithoutFoldersInput = {
@@ -6921,18 +7168,6 @@ export namespace Prisma {
     data: XOR<FileUpdateManyMutationInput, FileUncheckedUpdateManyWithoutParentInput>
   }
 
-  export type FileScalarWhereInput = {
-    AND?: FileScalarWhereInput | FileScalarWhereInput[]
-    OR?: FileScalarWhereInput[]
-    NOT?: FileScalarWhereInput | FileScalarWhereInput[]
-    id?: IntFilter<"File"> | number
-    name?: StringFilter<"File"> | string
-    size?: IntFilter<"File"> | number
-    source?: StringFilter<"File"> | string
-    uploadTime?: DateTimeFilter<"File"> | Date | string
-    parentId?: IntFilter<"File"> | number
-  }
-
   export type UserUpsertWithoutFoldersInput = {
     update: XOR<UserUpdateWithoutFoldersInput, UserUncheckedUpdateWithoutFoldersInput>
     create: XOR<UserCreateWithoutFoldersInput, UserUncheckedCreateWithoutFoldersInput>
@@ -6947,12 +7182,14 @@ export namespace Prisma {
   export type UserUpdateWithoutFoldersInput = {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    files?: FileUpdateManyWithoutOwnerNestedInput
   }
 
   export type UserUncheckedUpdateWithoutFoldersInput = {
     id?: IntFieldUpdateOperationsInput | number
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    files?: FileUncheckedUpdateManyWithoutOwnerNestedInput
   }
 
   export type FolderUpsertWithoutChildrenInput = {
@@ -6997,10 +7234,45 @@ export namespace Prisma {
     data: XOR<FolderUpdateManyMutationInput, FolderUncheckedUpdateManyWithoutParentInput>
   }
 
+  export type FileCreateManyOwnerInput = {
+    id?: number
+    name: string
+    size: number
+    source: string
+    uploadTime?: Date | string
+    parentId: number
+  }
+
   export type FolderCreateManyOwnerInput = {
     id?: number
     name: string
     parentId?: number | null
+  }
+
+  export type FileUpdateWithoutOwnerInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    source?: StringFieldUpdateOperationsInput | string
+    uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: FolderUpdateOneRequiredWithoutFilesNestedInput
+  }
+
+  export type FileUncheckedUpdateWithoutOwnerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    source?: StringFieldUpdateOperationsInput | string
+    uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    parentId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type FileUncheckedUpdateManyWithoutOwnerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    source?: StringFieldUpdateOperationsInput | string
+    uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    parentId?: IntFieldUpdateOperationsInput | number
   }
 
   export type FolderUpdateWithoutOwnerInput = {
@@ -7030,6 +7302,7 @@ export namespace Prisma {
     size: number
     source: string
     uploadTime?: Date | string
+    ownerId: number
   }
 
   export type FolderCreateManyParentInput = {
@@ -7043,6 +7316,7 @@ export namespace Prisma {
     size?: IntFieldUpdateOperationsInput | number
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    owner?: UserUpdateOneRequiredWithoutFilesNestedInput
   }
 
   export type FileUncheckedUpdateWithoutParentInput = {
@@ -7051,6 +7325,7 @@ export namespace Prisma {
     size?: IntFieldUpdateOperationsInput | number
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    ownerId?: IntFieldUpdateOperationsInput | number
   }
 
   export type FileUncheckedUpdateManyWithoutParentInput = {
@@ -7059,6 +7334,7 @@ export namespace Prisma {
     size?: IntFieldUpdateOperationsInput | number
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    ownerId?: IntFieldUpdateOperationsInput | number
   }
 
   export type FolderUpdateWithoutParentInput = {

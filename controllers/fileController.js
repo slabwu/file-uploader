@@ -61,11 +61,23 @@ async function getFolderId(ownerId, name = 'root') {
     return folderId
 }
 
+async function getFileId(ownerId, name) {
+    const { id : folderId } = await prisma.file.findFirst({
+        where: {
+            ownerId: ownerId,
+            name: name
+        },
+        select: { id: true }
+    })
+
+    return folderId
+}
+
 async function getFile(req, res) {
-    const fileName = req.params.fileName
     const file = await prisma.file.findFirst({
         where: {
-            name: fileName
+            name: req.params.fileName,
+            ownerId: req.user.id
         }
     })
     file.size = formatFileSize(file.size) 
@@ -94,17 +106,27 @@ const uploadFile = [
                 name: req.file.originalname,
                 size: req.file.size,
                 source: upload.secure_url,
-                parentId: folderId
+                parentId: folderId,
+                ownerId: req.user.id
             }
         })
         getFiles(req, res)
     }
 ]
 
+async function deleteFile(req, res) {
+    const fileId = await getFileId(req.user.id, req.params.fileName)
+    await prisma.file.delete({
+        where: { id: fileId }
+    })
+    getFiles(req, res)
+}
+
 const fileController = {
     getFiles,
     getFile,
-    uploadFile
+    uploadFile,
+    deleteFile
 }
 
 export default fileController
