@@ -43,9 +43,11 @@ app.use((req, res, next) => {
 
 import indexRoute from './routes/index.js'
 import folderRoute from './routes/folder.js'
+import fileRoute from './routes/file.js'
 
 app.use('/', indexRoute)
 app.use('/folder', folderRoute)
+app.use('/files', fileRoute)
 
 app.listen(8080, (error) => {
     if (error) {

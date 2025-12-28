@@ -61,7 +61,17 @@ async function getFolderId(ownerId, name = 'root') {
     return folderId
 }
 
-
+async function getFile(req, res) {
+    const fileName = req.params.fileName
+    const file = await prisma.file.findFirst({
+        where: {
+            name: fileName
+        }
+    })
+    file.size = formatFileSize(file.size) 
+    console.log(file)
+    res.render('file', { file: file })
+}
 
 async function getFiles(req, res) {
     const folderId = await getFolderId(req.user.id)
@@ -93,6 +103,7 @@ const uploadFile = [
 
 const fileController = {
     getFiles,
+    getFile,
     uploadFile
 }
 
