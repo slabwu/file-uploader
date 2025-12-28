@@ -4,6 +4,11 @@
 <body>
     <%- include('header') %>
     <h2>Files</h2>
+    <% folders.forEach(folder => { %>
+        <div>
+            <a href="/folder/<%= folder.name %>"><%= folder.name %></a>
+        </div>
+    <% }) %>
     <% files.forEach(file => { %>
         <div>
             <a href="/files/<%= file.name %>"><%= file.name %></a>
@@ -12,10 +17,17 @@
             </form>
         </div>
     <% }) %>
+    <hr>
     <h2>Upload file:</h2>
     <form action="/folder/<%= folder %>" method="post" enctype="multipart/form-data">
         <input type="file" name="file" />
         <button>Upload</button>
+    </form>
+    <hr>
+    <h2>Add folder</h2>
+    <form action="/folder/<%= folder %>/add" method="post">
+        <input type="text" name="folderName" required>
+        <button>Add folder</button>
     </form>
 </body>
 </html>
