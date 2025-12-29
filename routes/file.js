@@ -5,5 +5,6 @@ const file = Router()
 
 file.get('{/:fileName}', isAuth, fileController.getFile)
 file.post('{/:fileName/delete}', isAuth, fileController.deleteFile)
+file.post('{/:fileName/download}', isAuth, fileController.downloadFile)
 
 export default file

@@ -5,6 +5,7 @@ import path from 'path'
 import { prisma } from '../lib//prisma.js'
 import streamifier from 'streamifier'
 import { v2 as cloudinary } from 'cloudinary'
+import https from 'https'
 
 const KB = 1024
 const MB = 1024 * 1024
@@ -117,6 +118,22 @@ const uploadFile = [
     }
 ]
 
+async function downloadFile(req, res) {
+    const file = await prisma.file.findFirst({
+        where: {
+            name: req.params.fileName,
+            ownerId: req.user.id
+        }
+    })
+    const url = file.source
+    console.log('FILE: ', file, url)
+    let exReq = https.request(url, (exRes) => {
+        res.setHeader('content-disposition', 'attachement; filename=' + file.name)
+        exRes.pipe(res)
+    })
+    exReq.end()
+}
+
 async function deleteFile(req, res) {
     const fileId = await getFileId(req.user.id, req.params.fileName)
     await prisma.file.delete({
@@ -141,6 +158,7 @@ const fileController = {
     getFiles,
     getFile,
     uploadFile,
+    downloadFile,
     deleteFile,
     addFolder
 }

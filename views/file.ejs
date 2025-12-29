@@ -9,5 +9,8 @@
     <%= file.size %>
     <br>
     Uploaded <%= file.uploadTime %>
+    <form action="/files/<%= file.name %>/download" method="POST">
+        <button>Download</button>
+    </form>
 </body>
 </html>
