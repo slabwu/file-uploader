@@ -73,8 +73,9 @@ async function getFileId(ownerId, name) {
     return fileId
 }
 
-function getFolderRoute(folder) {
-    return `/folder${folder ? '/' + folder : ''}`
+function redirect(req, res) {
+    const folder = req.params.folder
+    res.redirect(`/folder${folder ? '/' + folder : ''}`)
 }
 
 async function getFile(req, res) {
@@ -116,7 +117,7 @@ const uploadFile = [
                 ownerId: req.user.id
             }
         })
-        res.redirect(getFolderRoute(req.params.folder))
+        redirect(req, res)
     }
 ]
 
@@ -141,7 +142,7 @@ async function deleteFile(req, res) {
     await prisma.file.delete({
         where: { id: fileId }
     })
-    res.redirect(getFolderRoute(req.params.folder))
+    redirect(req, res)
 }
 
 async function addFolder(req, res) {
@@ -153,7 +154,7 @@ async function addFolder(req, res) {
             ownerId: req.user.id
         }
     })
-    res.redirect(getFolderRoute(req.params.folder))
+    redirect(req, res)
 }
 
 async function recursiveDeleteFolder(folderId) {
@@ -192,7 +193,7 @@ async function deleteFolder(req, res) {
     })).name
     
     await recursiveDeleteFolder(folderId)
-    res.redirect(getFolderRoute(req.params.folder))
+    redirect(req, res)
 }
 
 const fileController = {

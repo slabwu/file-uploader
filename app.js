@@ -47,7 +47,7 @@ import fileRoute from './routes/file.js'
 
 app.use('/', indexRoute)
 app.use('/folder', folderRoute)
-app.use('/files', fileRoute)
+app.use('/file', fileRoute)
 
 app.listen(8080, (error) => {
     if (error) {
