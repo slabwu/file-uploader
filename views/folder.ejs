@@ -7,6 +7,9 @@
     <% folders.forEach(folder => { %>
         <div>
             <a href="/folder/<%= folder.name %>"><%= folder.name %></a>
+            <form action="/folder/<%= folder.name %>/delete" method="POST">
+                <button>x</button>
+            </form>
         </div>
     <% }) %>
     <% files.forEach(file => { %>
@@ -18,16 +21,44 @@
         </div>
     <% }) %>
     <hr>
-    <h2>Upload file:</h2>
-    <form action="/folder/<%= folder %>" method="post" enctype="multipart/form-data">
-        <input type="file" name="file" />
-        <button>Upload</button>
-    </form>
-    <hr>
-    <h2>Add folder</h2>
-    <form action="/folder/<%= folder %>/add" method="post">
-        <input type="text" name="folderName" required>
-        <button>Add folder</button>
-    </form>
+
+    <button id="uploadFileDialog">Upload file</button>
+    <dialog id="uploadFile">
+        <h2>Upload file</h2>
+        <form action="/folder/<%= folder %>" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" />
+            <button>Upload</button>
+        </form>
+        <button id="closeFileDialog">x</button>
+    </dialog>
+
+    <button id="addFolderDialog">Add folder</button>
+    <dialog id="addFolder">
+        <h2>Add folder</h2>
+        <form action="/folder/<%= folder %>/add" method="POST">
+            <input type="text" name="folderName" required>
+            <button>Add folder</button>
+        </form>
+        <button id="closeFolderDialog">x</button>
+    </dialog>
+
+    <script>
+        const $ = (id) => document.getElementById(id)
+        $("uploadFileDialog").addEventListener("click", () => {
+            $("uploadFile").showModal()
+        })
+
+        $("closeFileDialog").addEventListener("click", () => {
+            $("uploadFile").close()
+        })
+
+        $("addFolderDialog").addEventListener("click", () => {
+            $("addFolder").showModal()
+        })
+
+        $("closeFolderDialog").addEventListener("click", () => {
+            $("addFolder").close()
+        })
+    </script>
 </body>
 </html>

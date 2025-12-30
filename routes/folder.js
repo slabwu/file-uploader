@@ -5,6 +5,7 @@ const folder = Router()
 
 folder.get('{/:folder}', isAuth, fileController.getFiles)
 folder.post('{/:folder}', isAuth, fileController.uploadFile)
-folder.post('/{/:folder}/add', isAuth, fileController.addFolder)
+folder.post('{/:folder}/add', isAuth, fileController.addFolder)
+folder.post('/:folder/delete', isAuth, fileController.deleteFolder)
 
 export default folder

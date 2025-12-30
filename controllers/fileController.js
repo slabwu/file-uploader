@@ -51,19 +51,18 @@ function formatFileSize(bytes) {
 }
 
 async function getFolderId(ownerId, name = 'root') {
-    const { id : folderId } = await prisma.folder.findFirst({
+    const { id: folderId } = await prisma.folder.findFirst({
         where: {
             ownerId: ownerId,
             name: name
-        },
-        select: { id: true }
+        }
     })
 
     return folderId
 }
 
 async function getFileId(ownerId, name) {
-    const { id : folderId } = await prisma.file.findFirst({
+    const { id : fileId } = await prisma.file.findFirst({
         where: {
             ownerId: ownerId,
             name: name
@@ -71,7 +70,11 @@ async function getFileId(ownerId, name) {
         select: { id: true }
     })
 
-    return folderId
+    return fileId
+}
+
+function getFolderRoute(folder) {
+    return `/folder${folder ? '/' + folder : ''}`
 }
 
 async function getFile(req, res) {
@@ -95,7 +98,6 @@ async function getFiles(req, res) {
         where: { parentId: folderId }
     })
     console.log(files, folders)
-    console.log(req.params.folder)
     res.render('folder', { files: files, folders: folders, folder: req.params.folder })
 }
 
@@ -104,7 +106,7 @@ const uploadFile = [
     async (req, res) => {
         const upload = await uploadToCloud(req.file.buffer)
         const folderId = await getFolderId(req.user.id, req.params.folder)
-
+        console.log(req.file)
         await prisma.file.create({
             data: {
                 name: req.file.originalname,
@@ -114,7 +116,7 @@ const uploadFile = [
                 ownerId: req.user.id
             }
         })
-        getFiles(req, res)
+        res.redirect(getFolderRoute(req.params.folder))
     }
 ]
 
@@ -126,9 +128,9 @@ async function downloadFile(req, res) {
         }
     })
     const url = file.source
-    console.log('FILE: ', file, url)
+    
     let exReq = https.request(url, (exRes) => {
-        res.setHeader('content-disposition', 'attachement; filename=' + file.name)
+        res.setHeader('content-disposition', 'attachment; filename=' + file.name)
         exRes.pipe(res)
     })
     exReq.end()
@@ -139,7 +141,7 @@ async function deleteFile(req, res) {
     await prisma.file.delete({
         where: { id: fileId }
     })
-    getFiles(req, res)
+    res.redirect(getFolderRoute(req.params.folder))
 }
 
 async function addFolder(req, res) {
@@ -151,7 +153,46 @@ async function addFolder(req, res) {
             ownerId: req.user.id
         }
     })
-    getFiles(req, res)
+    res.redirect(getFolderRoute(req.params.folder))
+}
+
+async function recursiveDeleteFolder(folderId) {
+    await prisma.file.deleteMany({
+        where: { parentId: folderId }
+    })
+
+    const folders = await prisma.folder.findMany({
+        where: { parentId: folderId }
+    })
+
+    if (folders.length) {
+        folders.forEach(folder => {
+            recursiveDeleteFolder(folder.id)
+        })
+    }
+
+    await prisma.folder.delete({
+        where: { id: folderId }
+    })
+}
+
+async function deleteFolder(req, res) {
+    const folderId = await getFolderId(req.user.id, req.params.folder) 
+    const parentId = (await prisma.folder.findFirst({
+        where: {
+            ownerId: req.user.id,
+            name: req.params.folder
+        }
+    })).parentId
+    req.params.folder = (await prisma.folder.findFirst({
+        where: {
+            ownerId: req.user.id,
+            id: parentId
+        }
+    })).name
+    
+    await recursiveDeleteFolder(folderId)
+    res.redirect(getFolderRoute(req.params.folder))
 }
 
 const fileController = {
@@ -160,7 +201,8 @@ const fileController = {
     uploadFile,
     downloadFile,
     deleteFile,
-    addFolder
+    addFolder,
+    deleteFolder
 }
 
 export default fileController
