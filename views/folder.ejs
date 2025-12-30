@@ -4,22 +4,35 @@
 <body>
     <%- include('header') %>
     <h2><%= folder || 'Files' %></h2>
-    <% folders.forEach(folder => { %>
-        <div>
-            <a href="/folder/<%= folder.name %>"><%= folder.name %></a>
-            <form action="/folder/<%= folder.name %>/delete" method="POST">
-                <button>x</button>
-            </form>
-        </div>
-    <% }) %>
-    <% files.forEach(file => { %>
-        <div>
-            <a href="/file/<%= file.name %>"><%= file.name %></a>
-            <form action="/file/<%= file.name %>/delete" method="POST">
-                <button>x</button>
-            </form>
-        </div>
-    <% }) %>
+    <% if (!folders.length && !files.length) { %>
+        <p>No items found.</p>
+    <% } %>
+    <section class="folderSection">
+        <% folders.forEach(folder => { %>
+            <a href="/folder/<%= folder.name %>" class="folder">
+                <p><%= folder.name %></p>
+                <form action="/folder/<%= folder.name %>/delete" method="POST">
+                    <button>x</button>
+                </form>
+            </a>
+        <% }) %>
+    </section>
+    <section class="fileSection">
+        <% files.forEach(file => { %>
+            <a href="/file/<%= file.name %>" class="file">
+                <p><%= file.name %></p>
+                <% if (file.type.includes('image')) { %>
+                    <img src="<%= file.source %>" alt="<%= file.name %>" class="fileDisplay">
+                <% } else { %>
+                    <p class="fileDisplay"><%= file.type %></p>
+                    <span class="material-icons">file_copy</span>
+                <% } %>
+                <form action="/file/<%= file.name %>/delete" method="POST">
+                    <button>x</button>
+                </form>
+            </a>
+        <% }) %>
+    </section>
     <hr>
 
     <button id="uploadFileDialog">Upload file</button>

@@ -137,6 +137,7 @@ exports.Prisma.FileScalarFieldEnum = {
   id: 'id',
   name: 'name',
   size: 'size',
+  type: 'type',
   source: 'source',
   uploadTime: 'uploadTime',
   ownerId: 'ownerId',

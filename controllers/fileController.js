@@ -75,7 +75,7 @@ async function getFileId(ownerId, name) {
 
 function redirect(req, res) {
     const folder = req.params.folder
-    res.redirect(`/folder${folder ? '/' + folder : ''}`)
+    res.redirect(`/folder${folder && folder !== 'root' ? '/' + folder : ''}`)
 }
 
 async function getFile(req, res) {
@@ -86,7 +86,6 @@ async function getFile(req, res) {
         }
     })
     file.size = formatFileSize(file.size) 
-    console.log(file)
     res.render('file', { file: file })
 }
 
@@ -98,7 +97,6 @@ async function getFiles(req, res) {
     const folders = await prisma.folder.findMany({
         where: { parentId: folderId }
     })
-    console.log(files, folders)
     res.render('folder', { files: files, folders: folders, folder: req.params.folder })
 }
 
@@ -107,11 +105,11 @@ const uploadFile = [
     async (req, res) => {
         const upload = await uploadToCloud(req.file.buffer)
         const folderId = await getFolderId(req.user.id, req.params.folder)
-        console.log(req.file)
         await prisma.file.create({
             data: {
                 name: req.file.originalname,
                 size: req.file.size,
+                type: req.file.mimetype,
                 source: upload.secure_url,
                 parentId: folderId,
                 ownerId: req.user.id

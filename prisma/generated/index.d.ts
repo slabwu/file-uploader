@@ -3332,6 +3332,7 @@ export namespace Prisma {
     id: number | null
     name: string | null
     size: number | null
+    type: string | null
     source: string | null
     uploadTime: Date | null
     ownerId: number | null
@@ -3342,6 +3343,7 @@ export namespace Prisma {
     id: number | null
     name: string | null
     size: number | null
+    type: string | null
     source: string | null
     uploadTime: Date | null
     ownerId: number | null
@@ -3352,6 +3354,7 @@ export namespace Prisma {
     id: number
     name: number
     size: number
+    type: number
     source: number
     uploadTime: number
     ownerId: number
@@ -3378,6 +3381,7 @@ export namespace Prisma {
     id?: true
     name?: true
     size?: true
+    type?: true
     source?: true
     uploadTime?: true
     ownerId?: true
@@ -3388,6 +3392,7 @@ export namespace Prisma {
     id?: true
     name?: true
     size?: true
+    type?: true
     source?: true
     uploadTime?: true
     ownerId?: true
@@ -3398,6 +3403,7 @@ export namespace Prisma {
     id?: true
     name?: true
     size?: true
+    type?: true
     source?: true
     uploadTime?: true
     ownerId?: true
@@ -3495,6 +3501,7 @@ export namespace Prisma {
     id: number
     name: string
     size: number
+    type: string
     source: string
     uploadTime: Date
     ownerId: number
@@ -3524,6 +3531,7 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     size?: boolean
+    type?: boolean
     source?: boolean
     uploadTime?: boolean
     ownerId?: boolean
@@ -3536,6 +3544,7 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     size?: boolean
+    type?: boolean
     source?: boolean
     uploadTime?: boolean
     ownerId?: boolean
@@ -3548,6 +3557,7 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     size?: boolean
+    type?: boolean
     source?: boolean
     uploadTime?: boolean
     ownerId?: boolean
@@ -3560,13 +3570,14 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     size?: boolean
+    type?: boolean
     source?: boolean
     uploadTime?: boolean
     ownerId?: boolean
     parentId?: boolean
   }
 
-  export type FileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "size" | "source" | "uploadTime" | "ownerId" | "parentId", ExtArgs["result"]["file"]>
+  export type FileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "size" | "type" | "source" | "uploadTime" | "ownerId" | "parentId", ExtArgs["result"]["file"]>
   export type FileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     owner?: boolean | UserDefaultArgs<ExtArgs>
     parent?: boolean | FolderDefaultArgs<ExtArgs>
@@ -3590,6 +3601,7 @@ export namespace Prisma {
       id: number
       name: string
       size: number
+      type: string
       source: string
       uploadTime: Date
       ownerId: number
@@ -4022,6 +4034,7 @@ export namespace Prisma {
     readonly id: FieldRef<"File", 'Int'>
     readonly name: FieldRef<"File", 'String'>
     readonly size: FieldRef<"File", 'Int'>
+    readonly type: FieldRef<"File", 'String'>
     readonly source: FieldRef<"File", 'String'>
     readonly uploadTime: FieldRef<"File", 'DateTime'>
     readonly ownerId: FieldRef<"File", 'Int'>
@@ -5649,6 +5662,7 @@ export namespace Prisma {
     id: 'id',
     name: 'name',
     size: 'size',
+    type: 'type',
     source: 'source',
     uploadTime: 'uploadTime',
     ownerId: 'ownerId',
@@ -5860,6 +5874,7 @@ export namespace Prisma {
     id?: IntFilter<"File"> | number
     name?: StringFilter<"File"> | string
     size?: IntFilter<"File"> | number
+    type?: StringFilter<"File"> | string
     source?: StringFilter<"File"> | string
     uploadTime?: DateTimeFilter<"File"> | Date | string
     ownerId?: IntFilter<"File"> | number
@@ -5872,6 +5887,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    type?: SortOrder
     source?: SortOrder
     uploadTime?: SortOrder
     ownerId?: SortOrder
@@ -5888,6 +5904,7 @@ export namespace Prisma {
     NOT?: FileWhereInput | FileWhereInput[]
     name?: StringFilter<"File"> | string
     size?: IntFilter<"File"> | number
+    type?: StringFilter<"File"> | string
     source?: StringFilter<"File"> | string
     uploadTime?: DateTimeFilter<"File"> | Date | string
     ownerId?: IntFilter<"File"> | number
@@ -5900,6 +5917,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    type?: SortOrder
     source?: SortOrder
     uploadTime?: SortOrder
     ownerId?: SortOrder
@@ -5918,6 +5936,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"File"> | number
     name?: StringWithAggregatesFilter<"File"> | string
     size?: IntWithAggregatesFilter<"File"> | number
+    type?: StringWithAggregatesFilter<"File"> | string
     source?: StringWithAggregatesFilter<"File"> | string
     uploadTime?: DateTimeWithAggregatesFilter<"File"> | Date | string
     ownerId?: IntWithAggregatesFilter<"File"> | number
@@ -6085,6 +6104,7 @@ export namespace Prisma {
   export type FileCreateInput = {
     name: string
     size: number
+    type: string
     source: string
     uploadTime?: Date | string
     owner: UserCreateNestedOneWithoutFilesInput
@@ -6095,6 +6115,7 @@ export namespace Prisma {
     id?: number
     name: string
     size: number
+    type: string
     source: string
     uploadTime?: Date | string
     ownerId: number
@@ -6104,6 +6125,7 @@ export namespace Prisma {
   export type FileUpdateInput = {
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
     owner?: UserUpdateOneRequiredWithoutFilesNestedInput
@@ -6114,6 +6136,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerId?: IntFieldUpdateOperationsInput | number
@@ -6124,6 +6147,7 @@ export namespace Prisma {
     id?: number
     name: string
     size: number
+    type: string
     source: string
     uploadTime?: Date | string
     ownerId: number
@@ -6133,6 +6157,7 @@ export namespace Prisma {
   export type FileUpdateManyMutationInput = {
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6141,6 +6166,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerId?: IntFieldUpdateOperationsInput | number
@@ -6370,6 +6396,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    type?: SortOrder
     source?: SortOrder
     uploadTime?: SortOrder
     ownerId?: SortOrder
@@ -6387,6 +6414,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    type?: SortOrder
     source?: SortOrder
     uploadTime?: SortOrder
     ownerId?: SortOrder
@@ -6397,6 +6425,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    type?: SortOrder
     source?: SortOrder
     uploadTime?: SortOrder
     ownerId?: SortOrder
@@ -6870,6 +6899,7 @@ export namespace Prisma {
   export type FileCreateWithoutOwnerInput = {
     name: string
     size: number
+    type: string
     source: string
     uploadTime?: Date | string
     parent: FolderCreateNestedOneWithoutFilesInput
@@ -6879,6 +6909,7 @@ export namespace Prisma {
     id?: number
     name: string
     size: number
+    type: string
     source: string
     uploadTime?: Date | string
     parentId: number
@@ -6942,6 +6973,7 @@ export namespace Prisma {
     id?: IntFilter<"File"> | number
     name?: StringFilter<"File"> | string
     size?: IntFilter<"File"> | number
+    type?: StringFilter<"File"> | string
     source?: StringFilter<"File"> | string
     uploadTime?: DateTimeFilter<"File"> | Date | string
     ownerId?: IntFilter<"File"> | number
@@ -7065,6 +7097,7 @@ export namespace Prisma {
   export type FileCreateWithoutParentInput = {
     name: string
     size: number
+    type: string
     source: string
     uploadTime?: Date | string
     owner: UserCreateNestedOneWithoutFilesInput
@@ -7074,6 +7107,7 @@ export namespace Prisma {
     id?: number
     name: string
     size: number
+    type: string
     source: string
     uploadTime?: Date | string
     ownerId: number
@@ -7238,6 +7272,7 @@ export namespace Prisma {
     id?: number
     name: string
     size: number
+    type: string
     source: string
     uploadTime?: Date | string
     parentId: number
@@ -7252,6 +7287,7 @@ export namespace Prisma {
   export type FileUpdateWithoutOwnerInput = {
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
     parent?: FolderUpdateOneRequiredWithoutFilesNestedInput
@@ -7261,6 +7297,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
     parentId?: IntFieldUpdateOperationsInput | number
@@ -7270,6 +7307,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
     parentId?: IntFieldUpdateOperationsInput | number
@@ -7300,6 +7338,7 @@ export namespace Prisma {
     id?: number
     name: string
     size: number
+    type: string
     source: string
     uploadTime?: Date | string
     ownerId: number
@@ -7314,6 +7353,7 @@ export namespace Prisma {
   export type FileUpdateWithoutParentInput = {
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
     owner?: UserUpdateOneRequiredWithoutFilesNestedInput
@@ -7323,6 +7363,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerId?: IntFieldUpdateOperationsInput | number
@@ -7332,6 +7373,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
     uploadTime?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerId?: IntFieldUpdateOperationsInput | number

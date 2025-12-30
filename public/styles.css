@@ -1,5 +1,6 @@
 body {
     font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
 }
 
 a {
@@ -8,4 +9,88 @@ a {
 
 h1 {
     font-size: 20px;
+}
+
+
+
+
+
+/* Header */
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-sizing: border-box;
+    padding: 10px;
+    background-color: aliceblue;
+}
+
+header .title {
+    flex: 1;
+}
+
+
+
+
+/* File */
+
+.file {
+    position: relative;
+    display: flex;
+    display: flex;
+    flex-direction: column;
+    height: 180px;
+    width: 180px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: whitesmoke;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.file .fileDisplay {
+    height: 100px;
+    width: 100px;
+}
+
+.file button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 10px 10px 0 0;
+}
+
+.file p, .folder p {
+    margin: 0;
+}
+
+.fileSection, .folderSection {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(200px, max-content));
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+
+
+
+
+/* Folder */
+
+.folder {
+    height: 40px;
+    width: 180px;
+    padding: 10px;
+    display: flex;
+    box-sizing: border-box;
+    background-color: whitesmoke;
+    border-radius: 20px;
+}
+
+.folder p {
+    flex: 1;
 }
